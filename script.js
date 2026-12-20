@@ -129,8 +129,7 @@ const certificates = [
 },
 ];
 
-const interests = ["App Development", "AI", "Design", "Mental Health"];
-
+const interests = ["App Development", "AI & Machine Learning", "Data Analysis", "Design"];
 const skillGroups = [
     {
         title: "iOS Development",
@@ -156,7 +155,7 @@ const skillGroups = [
 
 const files = {
     contact: `// Contact.swift
-let email = "lamyapmar.sa@gmail.com"
+let email = "lamyaomar.sa@gmail.com"
 let github = "github.com/LamyaOmar90"
 let linkedin = "linkedin.com/in/lamya-omar-5b836825a"`
 };
@@ -217,6 +216,8 @@ function showAbout() {
                 <h2>Hi, I'm Lamya! 👋</h2>
                 <h3>iOS Developer · AI & Data</h3>
                 <p>I enjoy turning ideas into useful and meaningful applications.</p>
+                <a class="cv-btn" href="files/Lamya-Omar-CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+
             </div>
         </section>
 
