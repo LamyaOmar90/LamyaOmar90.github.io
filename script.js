@@ -215,7 +215,7 @@ function showAbout() {
             </div>
             <div class="hero-text">
                 <h2>Hi, I'm Lamya! 👋</h2>
-                <h3>iOS Developer</h3>
+                <h3>iOS Developer · AI & Data</h3>
                 <p>I enjoy turning ideas into useful and meaningful applications.</p>
             </div>
         </section>
@@ -233,7 +233,7 @@ function showAbout() {
                 <div>
                     <h4>Education</h4>
                     <p>Computer Science</p>
-                    <p class="sub">Ai Track</p>
+                    <p class="sub">AI Track</p>
                 </div>
             </div>
             <div class="info-card">
