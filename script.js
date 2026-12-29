@@ -83,12 +83,6 @@ const experience = [
         tags: ["Data cleaning", "Data analysis", "Power BI"]
     },
     {
-        title: "Freelancer",
-        place: "E-Learning Providers Platform",
-        period: "Aug 2024 - Aug 2025",
-        summary: "Freelance work with an e-learning platform."
-    },
-    {
         title: " Sky League Hackathon | Tuwaiq",
         place: "Participant",
         period: "2024",
@@ -134,12 +128,12 @@ const skillGroups = [
     {
         title: "iOS Development",
         icon: "📱",
-        items: ["Swift", "SwiftUI", "MVVM", "Xcode"]
+        items: ["Swift", "SwiftUI", "MVVM", "Xcode", "Core ML", "Create ML", "Natural Language", "Foundation Models"]
     },
     {
         title: "Design",
         icon: "🎨",
-        items: ["Figma", "Sketch"]
+        items: ["Figma", "Sketch", "UI Design", "UX Design", "User Research", "Design Systems", "Visual Design", "Apple HIG"]
     },
     {
         title: "Data",
@@ -149,13 +143,12 @@ const skillGroups = [
     {
         title: "AI",
         icon: "🤖",
-        items: ["Machine Learning", "Deep Learning", "Computer Vision", "NLP", "AI analysis", "Sports analytics"]
+        items: ["Machine Learning", "Deep Learning", "Computer Vision", "NLP", "AI analysis"]
     }
 ];
 
 const files = {
-    contact: `// Contact.swift
-let email = "lamyaomar.sa@gmail.com"
+    contact: `let email = "lamyaomar.sa@gmail.com"
 let github = "github.com/LamyaOmar90"
 let linkedin = "linkedin.com/in/lamya-omar-5b836825a"`
 };
@@ -205,8 +198,12 @@ function showAbout() {
         return '<span class="pill">' + i + '</span>';
     }).join("");
 
+    const skillCount = skillGroups.reduce(function (n, g) { return n + g.items.length; }, 0);
+    const mail = (files.contact.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [""])[0];
+    const gh = (files.contact.match(/github\.com\/[\w.-]+/) || [""])[0];
+    const li = (files.contact.match(/linkedin\.com\/in\/[\w-]+/) || [""])[0];
+
     projectsView.innerHTML = `
-    <p class="file-comment">// About.swift</p>
     <div class="about">
         <section class="hero">
             <div class="avatar">
@@ -215,9 +212,18 @@ function showAbout() {
             <div class="hero-text">
                 <h2>Hi, I'm Lamya! 👋</h2>
                 <h3>iOS Developer · AI & Data</h3>
-                <p>I enjoy turning ideas into useful and meaningful applications.</p>
-                <a class="cv-btn" href="files/Lamya-Omar-CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+                <p>Turning ideas into iOS apps, data into stories, and pixels into predictions.</p>
 
+                <div class="socials">
+                    <a href="https://${gh}" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                    <a href="https://${li}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="mailto:${mail}" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+                </div>
+
+                <div class="hero-actions">
+                    <a class="cv-btn ghost" href="#" data-go="contact">Get in touch</a>
+                    <a class="cv-btn" href="files/Lamya-Omar-CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+                </div>
             </div>
         </section>
 
@@ -243,6 +249,34 @@ function showAbout() {
                     <h4>Experience</h4>
                     <p>iOS Developer Intern</p>
                     <p class="sub">Apple Developer Academy</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat"><b>${projects.length}</b><span>Projects</span></div>
+            <div class="stat"><b>${certificates.length}</b><span>Certificates</span></div>
+            <div class="stat"><b>${skillCount}</b><span>Skills</span></div>
+            <div class="stat"><b>${experience.length}</b><span>Experiences</span></div>
+        </section>
+
+        <section class="focus">
+            <h4>What I do</h4>
+            <div class="focus-grid">
+                <div class="focus-card">
+                    <span class="focus-icon">📱</span>
+                    <h5>iOS Development</h5>
+                    <p>SwiftUI apps built with MVVM and Apple's AI frameworks.</p>
+                </div>
+                <div class="focus-card">
+                    <span class="focus-icon">📊</span>
+                    <h5>Data &amp; BI</h5>
+                    <p>Power BI dashboards that turn raw data into clear stories.</p>
+                </div>
+                <div class="focus-card">
+                    <span class="focus-icon">🤖</span>
+                    <h5>AI &amp; ML</h5>
+                    <p>Computer vision and deep learning, from training to a live demo.</p>
                 </div>
             </div>
         </section>
@@ -295,51 +329,41 @@ function renderProjects() {
 }
 
 function renderExperience() {
-    const cards = experience.map(function (e) {
+    const items = experience.map(function (e, i) {
+        const hasMore = (e.points && e.points.length) || (e.tags && e.tags.length);
         const points = e.points
             ? "<ul>" + e.points.map(function (p) {
                 return "<li>" + p + "</li>";
             }).join("") + "</ul>"
             : "";
         const tags = e.tags
-            ? `<p class="tech">${e.tags.join(" · ")}</p>`
+            ? '<p class="xp-tags">' + e.tags.join(" · ") + "</p>"
             : "";
+        const now = /now|present/i.test(e.period) ? " now" : "";
 
         return `
-        <article class="project exp">
-            <div class="exp-head">
-                <div>
-                    <h3>${e.title}</h3>
-                    <p>${e.place}</p>
-                    <p class="tech">${e.period}</p>
-                </div>
-                <span class="chev">+</span>
+        <article class="xp-item${now}">
+            <p class="xp-period">${e.period}</p>
+            <div class="xp-top"${hasMore ? ' role="button" tabindex="0" aria-expanded="false"' : ""}>
+                <h3>${e.title.trim()}</h3>
+                ${hasMore ? '<span class="xp-chev">+</span>' : ""}
             </div>
-            <div class="details">
-                <p>${e.summary}</p>
-                ${points}
-                ${tags}
-            </div>
+            <p class="xp-place">${e.place}</p>
+            <p class="xp-summary">${e.summary}</p>
+            ${hasMore ? '<div class="xp-more">' + points + tags + "</div>" : ""}
         </article>`;
-    });
+    }).join("");
 
-    const cols = window.matchMedia("(max-width: 700px)").matches ? 1 : 3;
-    const columns = [];
-
-    for (let i = 0; i < cols; i++) {
-        columns.push("");
-    }
-
-    cards.forEach(function (card, i) {
-        columns[i % cols] += card;
-    });
-
-    return '<p class="file-comment">// Experience.swift</p>'
-        + '<div class="exp-grid">'
-        + columns.map(function (c) {
-            return '<div class="col">' + c + '</div>';
-        }).join("")
-        + '</div>';
+    return `<section class="xp">
+            <header class="xp-head">
+                <span class="xp-icon">💼</span>
+                <div>
+                    <h2>Experience</h2>
+                    <p>My journey so far.</p>
+                </div>
+            </header>
+            <div class="xp-list">${items}</div>
+        </section>`;
 }
 
 function renderSkills() {
@@ -361,8 +385,7 @@ function renderSkills() {
         </article>`;
     }).join("");
 
-    return '<p class="file-comment">// Skills.swift</p>'
-        + '<div class="skills-grid">' + cards + '</div>';
+    return '<div class="skills-grid">' + cards + '</div>';
 }
 
 function renderCertificates() {
@@ -390,8 +413,7 @@ function renderCertificates() {
         </article>`;
     }).join("");
 
-    return '<p class="file-comment">// Certificates.swift</p>'
-        + '<div class="cards">' + cards + '</div>';
+    return '<div class="cards">' + cards + '</div>';
 }
 
 function showCards(html) {
@@ -443,7 +465,9 @@ function switchPage(render) {
 
 function showFile(name) {
     statusBar.textContent = "Build succeeded  ·  " + name[0].toUpperCase() + name.slice(1) + ".swift";
-
+    
+    window.scrollTo({ top: 0, behavior: "smooth" });   // ← جديد
+    statusBar.textContent = "Build succeeded  ·  " + name[0].toUpperCase() + name.slice(1) + ".swift";
     if (name === "about") {
         switchPage(showAbout);
         return;
@@ -546,3 +570,180 @@ document.fonts.ready.then(function () {
 });
 
 showFile("about");
+
+// ===== Extra touches: breadcrumb, chips, problem/solution, copy email, keyboard access =====
+(function () {
+    const editor = document.querySelector(".editor");
+    const view = document.getElementById("projects-view");
+    const status = document.getElementById("status");
+    if (!editor || !view || !status) return;
+
+    // copy button (Contact only)
+    const copy = document.createElement("button");
+    copy.className = "copy-btn";
+    copy.type = "button";
+    copy.textContent = "Copy email";
+    copy.style.display = "none";
+    editor.appendChild(copy);
+    copy.addEventListener("click", function () {
+        const done = function () {
+            copy.textContent = "Copied ✓";
+            setTimeout(function () { copy.textContent = "Copy email"; }, 1500);
+        };
+        const found = (document.getElementById("code").textContent.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0];
+        if (found && navigator.clipboard) {
+            navigator.clipboard.writeText(found).then(done);
+        }
+    });
+
+    function updateCrumb() {
+        const m = status.textContent.match(/·\s*(\w+)\.swift/);
+        const file = m ? m[1] : "About";
+        copy.style.display = file === "Contact" ? "" : "none";
+    }
+
+    // chips on project cards
+    function addChips() {
+        view.querySelectorAll(".project:not(.exp):not(.cert)").forEach(function (card) {
+            if (card.querySelector(".chip")) return;
+            const links = Array.from(card.querySelectorAll(".links a"))
+                .map(function (a) { return a.textContent; }).join(" ");
+            let cls = "built", text = "Build succeeded";
+            if (/Live demo/i.test(links)) { cls = "live"; text = "Live demo"; }
+            else if (/PDF/i.test(links)) { cls = "report"; text = "Report"; }
+            const chip = document.createElement("span");
+            chip.className = "chip " + cls;
+            chip.textContent = text;
+            const h3 = card.querySelector("h3");
+            if (h3) card.insertBefore(chip, h3);
+        });
+    }
+
+
+    // ---- Problem / Solution / Role (edit the text here) ----
+    const details = {
+        "Clarity": {
+            problem: "People often struggle to put a name to what they feel.",
+            solution: "A journal that guides users to name emotions one word at a time, with AI-based insight.",
+            role: ""   // <- write your role, e.g. "SwiftUI · UI"
+        },
+        "Planto": {
+            problem: "It is easy to forget when each plant needs water.",
+            solution: "Watering reminders, plant details and progress tracking in one place.",
+            role: "SwiftUI · MVVM"
+        },
+        "Sales Dashboard": {
+            problem: "Sales, cost and profit data is hard to read in raw tables.",
+            solution: "An interactive view by customer, product price and state.",
+            role: "Data analysis · Power BI"
+        },
+        "Cookie Orders Dashboard": {
+            problem: "Shipment and order trends are hard to spot across states and customers.",
+            solution: "A dashboard tracking shipments over time and revenue by state and customer.",
+            role: "Data analysis · Power BI"
+        },
+        "Planty": {
+            problem: "Online plant shopping can feel cluttered and confusing.",
+            solution: "A clean flow from browsing to product details, checkout and confirmation.",
+            role: "UI/UX design · Figma"
+        },
+        "Plant Disease Classifier": {
+            problem: "Plant diseases are hard to identify early by eye.",
+            solution: "A model that classifies leaf photos across 38 classes with 97.51% test accuracy.",
+            role: "ML · Python · TensorFlow"
+        }
+    };
+
+    function addDetails() {
+        view.querySelectorAll(".project:not(.exp):not(.cert)").forEach(function (card) {
+            if (card.querySelector(".psr")) return;
+            const h3 = card.querySelector("h3");
+            const d = h3 && details[h3.textContent.trim()];
+            if (!d) return;
+            const row = function (label, text) {
+                return text ? '<div><b>' + label + '</b><span>' + text + '</span></div>' : "";
+            };
+            const box = document.createElement("div");
+            box.className = "psr";
+            box.innerHTML = row("Problem", d.problem) + row("Solution", d.solution) + row("My role", d.role);
+            const tech = card.querySelector(".tech");
+            const about = h3.nextElementSibling;
+            const more = document.createElement("div");
+            more.className = "more";
+            if (about && about !== tech) more.appendChild(about);
+            more.appendChild(box);
+            if (tech) card.insertBefore(more, tech);
+
+            // click the title to show / hide the details (like Experience)
+            h3.classList.add("toggle");
+            h3.setAttribute("role", "button");
+            h3.setAttribute("aria-expanded", "false");
+            h3.tabIndex = 0;
+            const flip = function () {
+                const open = card.classList.toggle("open");
+                h3.setAttribute("aria-expanded", open ? "true" : "false");
+            };
+            h3.addEventListener("click", flip);
+            h3.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+            });
+        });
+    }
+
+    // ---- keyboard access for the menu and experience cards ----
+    document.querySelectorAll(".sidebar li").forEach(function (li) {
+        li.setAttribute("role", "button");
+        li.tabIndex = 0;
+        li.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); }
+        });
+    });
+
+    function addKeyboardToExp() {
+        view.querySelectorAll(".exp-head").forEach(function (h) {
+            if (h.dataset.kb) return;
+            h.dataset.kb = "1";
+            h.setAttribute("role", "button");
+            h.tabIndex = 0;
+            h.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); }
+            });
+        });
+    }
+
+    new MutationObserver(updateCrumb).observe(status, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(function () { addChips(); addDetails(); addKeyboardToExp(); }).observe(view, { childList: true });
+    updateCrumb();
+    addChips();
+    addDetails();
+})();
+
+// ===== Experience timeline: click a title to show / hide details =====
+(function () {
+    const view = document.getElementById("projects-view");
+
+    function flip(top) {
+        const item = top.closest(".xp-item");
+        const open = item.classList.toggle("open");
+        top.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    view.addEventListener("click", function (e) {
+        const top = e.target.closest(".xp-top[role='button']");
+        if (top) flip(top);
+    });
+
+    view.addEventListener("keydown", function (e) {
+        const top = e.target.closest(".xp-top[role='button']");
+        if (top && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); flip(top); }
+    });
+})();
+
+// ===== "Get in touch" button opens the Contact page =====
+document.getElementById("projects-view").addEventListener("click", function (e) {
+    const go = e.target.closest("[data-go]");
+    if (!go) return;
+    e.preventDefault();
+    const target = document.querySelector('.sidebar li[data-file="' + go.dataset.go + '"]');
+    if (target) target.click();
+});
