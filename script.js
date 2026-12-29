@@ -61,36 +61,41 @@ const projects = [
 
 const experience = [
     {
-        title: "Apple Developer Academy | Tuwaiq",
-        place: "intern",
-        period: "Jul 2026 - now",
-        summary: "Learning to design and build iOS apps through hands-on challenges and team projects.",
+        title: "iOS Developer Trainee",
+        place: "Apple Developer Academy · Tuwaiq Academy",
+        period: "Jul 2026 – Present",
+        summary: "9-month program built around Challenge-Based Learning, building about 6 iOS projects.",
         points: [
-            "Built Planto, a plant-care reminder app, with SwiftUI and MVVM",
-            "Part of the teams behind Eleven and Clarity",
-            "Turned Figma designs into working screens"
+            "Selected for the program after completing the 100-hour Apple Foundation Program",
+            "Planto: built a 5-screen plant-care app in SwiftUI with MVVM, 4 care settings per plant, progress tracking and local notifications",
+            "Clarity: co-developed a SwiftUI journal app with AI-suggested emotions and weekly / monthly mood charts",
+            "Eleven: co-developed an app that reduces screen time for children aged 5–10 with a 4-stage system, designed in Figma and refined through user research and usability testing",
+            "Current project: co-developing an iPad speech-practice game for Arabic-speaking children with hearing loss, responsible for 1 of its 3 letter worlds"
         ],
         tags: ["Swift", "SwiftUI", "MVVM", "Figma"]
     },
     {
-        title: "Data Analyst Intern",
-        place: "Jazan Chamber",
-        period: "Jun - Aug 2025",
-        summary: "Supported data analysis work during a summer internship.",
+        title: "Data & BI Intern",
+        place: "Jazan Chamber Academy",
+        period: "Jun – Aug 2025",
+        summary: "Built Power BI dashboards and reports for sales analysis.",
         points: [
-            "Cleaned and prepared data for analysis"
+            "Built a 4-page Power BI dashboard covering sales and KPIs, used across a 50+ employee company",
+            "Cleaned and prepared raw datasets to produce interactive reports and KPI trackers for sales analysis",
+            "Analyzed website usability and translated findings into improvement recommendations"
         ],
-        tags: ["Data cleaning", "Data analysis", "Power BI"]
+        tags: ["Power BI", "Data cleaning", "KPI reporting"]
     },
     {
-        title: " Sky League Hackathon | Tuwaiq",
-        place: "Participant",
-        period: "2024",
-        summary: "Joined Tuwaiq Academy's Sky League hackathon with a team.",
+        title: "ScoutPlay | National AI League",
+        place: "Finalist · AI & Computer Vision",
+        period: "2025",
+        summary: "AI football analysis platform that reached the final stage among 1,000+ participants.",
         points: [
-            "Built an AI project that analyzes players and shots"
+            "Reached the final stage of the national AI League (organized by SKAI) among 1,000+ participants",
+            "Developed 3 ML models in a 4-person team: player position, shot quality and ball touch (~70% accuracy)"
         ],
-        tags: ["AI", "Sports analytics"]
+        tags: ["Computer Vision", "Deep Learning", "Sports analytics"]
     }
 ];
 const certificates = [
@@ -222,7 +227,13 @@ function showAbout() {
 
                 <div class="hero-actions">
                     <a class="cv-btn ghost" href="#" data-go="contact">Get in touch</a>
-                    <a class="cv-btn" href="files/Lamya-Omar-CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+                    <div class="cv-wrap">
+                        <button class="cv-btn" type="button" aria-haspopup="true" aria-expanded="false">Download CV ↓</button>
+                        <div class="cv-menu">
+                            <a href="files/Lamya-Omar-iOS-CV.pdf" target="_blank" rel="noopener"><b>iOS Developer</b><span>Swift · SwiftUI · Design</span></a>
+                            <a href="files/Lamya-Omar-AI-CV.pdf" target="_blank" rel="noopener"><b>AI &amp; Data</b><span>Python · Power BI · ML</span></a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -247,7 +258,7 @@ function showAbout() {
                 <span class="info-icon">💼</span>
                 <div>
                     <h4>Experience</h4>
-                    <p>iOS Developer Intern</p>
+                    <p>iOS Developer Trainee</p>
                     <p class="sub">Apple Developer Academy</p>
                 </div>
             </div>
@@ -747,3 +758,30 @@ document.getElementById("projects-view").addEventListener("click", function (e) 
     const target = document.querySelector('.sidebar li[data-file="' + go.dataset.go + '"]');
     if (target) target.click();
 });
+
+// ===== CV menu: choose between the iOS CV and the AI & Data CV =====
+(function () {
+    function closeAll() {
+        document.querySelectorAll(".cv-wrap.open").forEach(function (w) {
+            w.classList.remove("open");
+            w.querySelector(".cv-btn").setAttribute("aria-expanded", "false");
+        });
+    }
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".cv-wrap > .cv-btn");
+        if (btn) {
+            const wrap = btn.parentElement;
+            const wasOpen = wrap.classList.contains("open");
+            closeAll();
+            if (!wasOpen) {
+                wrap.classList.add("open");
+                btn.setAttribute("aria-expanded", "true");
+            }
+            return;
+        }
+        if (!e.target.closest(".cv-menu")) closeAll();
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAll();
+    });
+})();
